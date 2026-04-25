@@ -1,0 +1,80 @@
+tracking_controller:
+  ros__parameters:
+    control_rate_hz: 30.0
+    image_width: 640
+    image_height: 480
+    camera_hfov_deg: 62.0
+    camera_vfov_deg: 48.0
+    center_bias_x_px: 0.0
+    center_bias_y_px: 0.0
+    yaw_gain: 1.0
+    pitch_gain: 1.0
+    yaw_deadband_px: 8.0
+    pitch_deadband_px: 8.0
+    yaw_min_deg: -160.0
+    yaw_max_deg: 160.0
+    pitch_min_deg: -30.0
+    pitch_max_deg: 60.0
+    yaw_max_speed_deg_s: 90.0
+    pitch_max_speed_deg_s: 90.0
+    lost_target_timeout_s: 0.5
+    axis_sign_yaw: 1.0
+    axis_sign_pitch: -1.0
+    startup_yaw_deg: 0.0
+    startup_pitch_deg: 0.0
+    enable_motors_on_start: true
+    disable_motors_on_target_loss: false
+    return_to_home_on_target_loss: false
+
+serial_bridge:
+  ros__parameters:
+    port: COM5
+    baudrate: 115200
+    timeout_s: 0.02
+    status_poll_hz: 5.0
+    serial_verbose: false
+    steps_per_revolution: 200
+    microsteps: 16
+    yaw_gear_ratio: 1.0
+    pitch_gear_ratio: 1.0
+    yaw_home_deg: 0.0
+    pitch_home_deg: 0.0
+    yaw_direction_sign: 1.0
+    pitch_direction_sign: 1.0
+
+demo_target_publisher:
+  ros__parameters:
+    demo_rate_hz: 20.0
+    image_width: 640
+    image_height: 480
+    demo_amplitude_x_px: 180.0
+    demo_amplitude_y_px: 120.0
+    demo_frequency_hz: 0.15
+    demo_confidence: 0.95
+    frame_id: camera
+
+vision_tracker:
+  ros__parameters:
+    camera_index: 0
+    frame_width: 640
+    frame_height: 480
+    frame_rate_hz: 20.0
+    publish_rate_hz: 20.0
+    preview_enabled: true
+    frame_id: camera
+    lower_h: 0
+    lower_s: 100
+    lower_v: 80
+    upper_h: 10
+    upper_s: 255
+    upper_v: 255
+    second_range_enabled: true
+    second_lower_h: 170
+    second_lower_s: 100
+    second_lower_v: 80
+    second_upper_h: 179
+    second_upper_s: 255
+    second_upper_v: 255
+    min_area: 600.0
+    open_kernel_size: 5
+    close_kernel_size: 9

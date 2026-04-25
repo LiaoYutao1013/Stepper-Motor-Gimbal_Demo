@@ -1,0 +1,1 @@
+# Color blob detector.
